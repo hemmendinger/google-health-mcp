@@ -1,0 +1,80 @@
+[project]
+name = "google-health-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for one person's Google Health (Fitbit) data"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "anyio>=4",
+  "google-auth>=2.40",
+  "google-auth-oauthlib>=1.2",
+  "mcp>=2.4,<3",
+  "oauthlib>=3",
+  "pydantic>=2",
+  "requests>=2.32",
+  # Windows has no time zone database of its own.
+  "tzdata",
+  "pywin32>=311; sys_platform == 'win32'",
+]
+
+[project.scripts]
+google-health-mcp = "google_health_mcp.__main__:main"
+
+[build-system]
+# uv builds the package itself when its own version is in this range. Any other build tool would be downloaded
+# in whatever version is current, because uv.lock does not cover build tools.
+requires = ["uv_build>=0.14,<0.15"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+  "mypy",
+  "packaging",
+  "pytest",
+  "responses",
+  "ruff",
+  "types-requests",
+]
+
+[tool.uv]
+# The VM installs exactly the version in deploy/uv-version; tests check that it satisfies this.
+required-version = ">=0.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+addopts = "-ra --strict-markers --strict-config"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT", "RET", "PTH", "DTZ", "S", "C4", "TRY004", "N"]
+ignore = [
+  "RUF001", # the free-text tests contain look-alike characters on purpose
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["DTZ001", "N818", "S101", "S105", "S106", "S108", "S603"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "scripts", "tests"]
+mypy_path = "src"
+# These libraries have no type information for their functions.
+untyped_calls_exclude = ["google.auth", "google.oauth2", "google_auth_oauthlib"]
+
+[[tool.mypy.overrides]]
+module = [
+  "google_auth_oauthlib.*",
+  "google.auth.*",
+  "google.oauth2.*",
+  "oauthlib.*",
+  "pywintypes",
+  "win32crypt",
+]
+ignore_missing_imports = true
+follow_untyped_imports = true

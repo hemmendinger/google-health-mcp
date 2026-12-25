@@ -1,0 +1,836 @@
+{
+ "revision": "20261217",
+ "types": {
+  "steps": {
+   "record": [
+    "count",
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset"
+   ],
+   "rollup": [
+    "countSum"
+   ]
+  },
+  "distance": {
+   "record": [
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset",
+    "millimeters"
+   ],
+   "rollup": [
+    "millimetersSum"
+   ]
+  },
+  "active-energy-burned": {
+   "record": [
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset",
+    "kcal"
+   ],
+   "rollup": [
+    "kcalSum"
+   ]
+  },
+  "active-zone-minutes": {
+   "record": [
+    "activeZoneMinutes",
+    "heartRateZone",
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset"
+   ],
+   "rollup": [
+    "sumInCardioHeartZone",
+    "sumInFatBurnHeartZone",
+    "sumInPeakHeartZone"
+   ]
+  },
+  "time-in-heart-rate-zone": {
+   "record": [
+    "heartRateZoneType",
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset"
+   ],
+   "rollup": [
+    "timeInHeartRateZones[].duration",
+    "timeInHeartRateZones[].heartRateZone"
+   ]
+  },
+  "sedentary-period": {
+   "record": [
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset"
+   ],
+   "rollup": [
+    "durationSum"
+   ]
+  },
+  "altitude": {
+   "record": [
+    "gainMillimeters",
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset"
+   ],
+   "rollup": [
+    "gainMillimetersSum"
+   ]
+  },
+  "swim-lengths-data": {
+   "record": [
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset",
+    "strokeCount",
+    "swimStrokeType"
+   ],
+   "rollup": [
+    "strokeCountSum"
+   ]
+  },
+  "active-minutes": {
+   "record": [
+    "activeMinutesByActivityLevel[].activeMinutes",
+    "activeMinutesByActivityLevel[].activityLevel",
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset"
+   ],
+   "rollup": [
+    "activeMinutesRollupByActivityLevel[].activeMinutesSum",
+    "activeMinutesRollupByActivityLevel[].activityLevel"
+   ]
+  },
+  "floors": {
+   "record": [
+    "count",
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset"
+   ],
+   "rollup": [
+    "countSum"
+   ]
+  },
+  "total-calories": {
+   "record": [],
+   "rollup": [
+    "kcalSum"
+   ]
+  },
+  "calories-in-heart-rate-zone": {
+   "record": [],
+   "rollup": [
+    "caloriesInHeartRateZones[].heartRateZone",
+    "caloriesInHeartRateZones[].kcal"
+   ]
+  },
+  "activity-level": {
+   "record": [
+    "activityLevelType",
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset"
+   ],
+   "rollup": []
+  },
+  "basal-energy-burned": {
+   "record": [
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset",
+    "kcal"
+   ],
+   "rollup": []
+  },
+  "exercise": {
+   "record": [
+    "activeDuration",
+    "createTime",
+    "displayName",
+    "exerciseEvents[].eventTime",
+    "exerciseEvents[].eventUtcOffset",
+    "exerciseEvents[].exerciseEventType",
+    "exerciseMetadata.hasGps",
+    "exerciseMetadata.poolLengthMillimeters",
+    "exerciseType",
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset",
+    "metricsSummary.activeZoneMinutes",
+    "metricsSummary.averageHeartRateBeatsPerMinute",
+    "metricsSummary.averagePaceSecondsPerMeter",
+    "metricsSummary.averageSpeedMillimetersPerSecond",
+    "metricsSummary.caloriesKcal",
+    "metricsSummary.distanceMillimeters",
+    "metricsSummary.elevationGainMillimeters",
+    "metricsSummary.heartRateZoneDurations.lightTime",
+    "metricsSummary.heartRateZoneDurations.moderateTime",
+    "metricsSummary.heartRateZoneDurations.peakTime",
+    "metricsSummary.heartRateZoneDurations.vigorousTime",
+    "metricsSummary.mobilityMetrics.avgCadenceStepsPerMinute",
+    "metricsSummary.mobilityMetrics.avgGroundContactTimeDuration",
+    "metricsSummary.mobilityMetrics.avgStrideLengthMillimeters",
+    "metricsSummary.mobilityMetrics.avgVerticalOscillationMillimeters",
+    "metricsSummary.mobilityMetrics.avgVerticalRatio",
+    "metricsSummary.runVo2Max",
+    "metricsSummary.steps",
+    "metricsSummary.totalSwimLengths",
+    "notes",
+    "splitSummaries[].activeDuration",
+    "splitSummaries[].endTime",
+    "splitSummaries[].endUtcOffset",
+    "splitSummaries[].metricsSummary.activeZoneMinutes",
+    "splitSummaries[].metricsSummary.averageHeartRateBeatsPerMinute",
+    "splitSummaries[].metricsSummary.averagePaceSecondsPerMeter",
+    "splitSummaries[].metricsSummary.averageSpeedMillimetersPerSecond",
+    "splitSummaries[].metricsSummary.caloriesKcal",
+    "splitSummaries[].metricsSummary.distanceMillimeters",
+    "splitSummaries[].metricsSummary.elevationGainMillimeters",
+    "splitSummaries[].metricsSummary.heartRateZoneDurations.lightTime",
+    "splitSummaries[].metricsSummary.heartRateZoneDurations.moderateTime",
+    "splitSummaries[].metricsSummary.heartRateZoneDurations.peakTime",
+    "splitSummaries[].metricsSummary.heartRateZoneDurations.vigorousTime",
+    "splitSummaries[].metricsSummary.mobilityMetrics.avgCadenceStepsPerMinute",
+    "splitSummaries[].metricsSummary.mobilityMetrics.avgGroundContactTimeDuration",
+    "splitSummaries[].metricsSummary.mobilityMetrics.avgStrideLengthMillimeters",
+    "splitSummaries[].metricsSummary.mobilityMetrics.avgVerticalOscillationMillimeters",
+    "splitSummaries[].metricsSummary.mobilityMetrics.avgVerticalRatio",
+    "splitSummaries[].metricsSummary.runVo2Max",
+    "splitSummaries[].metricsSummary.steps",
+    "splitSummaries[].metricsSummary.totalSwimLengths",
+    "splitSummaries[].splitType",
+    "splitSummaries[].startTime",
+    "splitSummaries[].startUtcOffset",
+    "splits[].activeDuration",
+    "splits[].endTime",
+    "splits[].endUtcOffset",
+    "splits[].metricsSummary.activeZoneMinutes",
+    "splits[].metricsSummary.averageHeartRateBeatsPerMinute",
+    "splits[].metricsSummary.averagePaceSecondsPerMeter",
+    "splits[].metricsSummary.averageSpeedMillimetersPerSecond",
+    "splits[].metricsSummary.caloriesKcal",
+    "splits[].metricsSummary.distanceMillimeters",
+    "splits[].metricsSummary.elevationGainMillimeters",
+    "splits[].metricsSummary.heartRateZoneDurations.lightTime",
+    "splits[].metricsSummary.heartRateZoneDurations.moderateTime",
+    "splits[].metricsSummary.heartRateZoneDurations.peakTime",
+    "splits[].metricsSummary.heartRateZoneDurations.vigorousTime",
+    "splits[].metricsSummary.mobilityMetrics.avgCadenceStepsPerMinute",
+    "splits[].metricsSummary.mobilityMetrics.avgGroundContactTimeDuration",
+    "splits[].metricsSummary.mobilityMetrics.avgStrideLengthMillimeters",
+    "splits[].metricsSummary.mobilityMetrics.avgVerticalOscillationMillimeters",
+    "splits[].metricsSummary.mobilityMetrics.avgVerticalRatio",
+    "splits[].metricsSummary.runVo2Max",
+    "splits[].metricsSummary.steps",
+    "splits[].metricsSummary.totalSwimLengths",
+    "splits[].splitType",
+    "splits[].startTime",
+    "splits[].startUtcOffset",
+    "updateTime"
+   ],
+   "rollup": []
+  },
+  "daily-vo2-max": {
+   "record": [
+    "cardioFitnessLevel",
+    "date",
+    "estimated",
+    "vo2Max",
+    "vo2MaxCovariance"
+   ],
+   "rollup": []
+  },
+  "vo2-max": {
+   "record": [
+    "measurementMethod",
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset",
+    "vo2Max"
+   ],
+   "rollup": []
+  },
+  "run-vo2-max": {
+   "record": [
+    "runVo2Max",
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset"
+   ],
+   "rollup": [
+    "rateAvg",
+    "rateMax",
+    "rateMin"
+   ]
+  },
+  "heart-rate": {
+   "record": [
+    "beatsPerMinute",
+    "metadata.motionContext",
+    "metadata.sensorLocation",
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset"
+   ],
+   "rollup": [
+    "beatsPerMinuteAvg",
+    "beatsPerMinuteMax",
+    "beatsPerMinuteMin"
+   ]
+  },
+  "core-body-temperature": {
+   "record": [
+    "id",
+    "measurementLocation",
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset",
+    "temperatureCelsius"
+   ],
+   "rollup": [
+    "temperatureCelsiusAvg",
+    "temperatureCelsiusMax",
+    "temperatureCelsiusMin"
+   ]
+  },
+  "weight": {
+   "record": [
+    "notes",
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset",
+    "weightGrams"
+   ],
+   "rollup": [
+    "weightGramsAvg"
+   ]
+  },
+  "body-fat": {
+   "record": [
+    "percentage",
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset"
+   ],
+   "rollup": [
+    "bodyFatPercentageAvg"
+   ]
+  },
+  "blood-glucose": {
+   "record": [
+    "bloodGlucoseMilligramsPerDeciliter",
+    "mealType",
+    "measurementSource",
+    "measurementTiming",
+    "notes",
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset",
+    "specimen"
+   ],
+   "rollup": [
+    "bloodGlucoseMilligramsPerDeciliterAvg"
+   ]
+  },
+  "height": {
+   "record": [
+    "heightMillimeters",
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset"
+   ],
+   "rollup": []
+  },
+  "heart-rate-variability": {
+   "record": [
+    "metadata.highFrequencyPower",
+    "metadata.lowFrequencyPower",
+    "rootMeanSquareOfSuccessiveDifferencesMilliseconds",
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset",
+    "standardDeviationMilliseconds"
+   ],
+   "rollup": []
+  },
+  "oxygen-saturation": {
+   "record": [
+    "percentage",
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset"
+   ],
+   "rollup": []
+  },
+  "respiratory-rate-sleep-summary": {
+   "record": [
+    "deepSleepStats.breathsPerMinute",
+    "deepSleepStats.signalToNoise",
+    "deepSleepStats.standardDeviation",
+    "fullSleepStats.breathsPerMinute",
+    "fullSleepStats.signalToNoise",
+    "fullSleepStats.standardDeviation",
+    "lightSleepStats.breathsPerMinute",
+    "lightSleepStats.signalToNoise",
+    "lightSleepStats.standardDeviation",
+    "remSleepStats.breathsPerMinute",
+    "remSleepStats.signalToNoise",
+    "remSleepStats.standardDeviation",
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset"
+   ],
+   "rollup": []
+  },
+  "daily-resting-heart-rate": {
+   "record": [
+    "beatsPerMinute",
+    "dailyRestingHeartRateMetadata.calculationMethod",
+    "date"
+   ],
+   "rollup": []
+  },
+  "daily-heart-rate-variability": {
+   "record": [
+    "averageHeartRateVariabilityMilliseconds",
+    "date",
+    "deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds",
+    "entropy",
+    "nonRemHeartRateBeatsPerMinute"
+   ],
+   "rollup": []
+  },
+  "daily-oxygen-saturation": {
+   "record": [
+    "averagePercentage",
+    "date",
+    "lowerBoundPercentage",
+    "standardDeviationPercentage",
+    "upperBoundPercentage"
+   ],
+   "rollup": []
+  },
+  "daily-respiratory-rate": {
+   "record": [
+    "breathsPerMinute",
+    "date"
+   ],
+   "rollup": []
+  },
+  "daily-sleep-temperature-derivations": {
+   "record": [
+    "baselineTemperatureCelsius",
+    "date",
+    "nightlyTemperatureCelsius",
+    "relativeNightlyStddev30dCelsius"
+   ],
+   "rollup": []
+  },
+  "daily-heart-rate-zones": {
+   "record": [
+    "date",
+    "heartRateZones[].heartRateZoneType",
+    "heartRateZones[].maxBeatsPerMinute",
+    "heartRateZones[].minBeatsPerMinute"
+   ],
+   "rollup": []
+  },
+  "sleep": {
+   "record": [
+    "createTime",
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset",
+    "metadata.externalId",
+    "metadata.mainSleep",
+    "metadata.manuallyEdited",
+    "metadata.nap",
+    "metadata.processed",
+    "metadata.stagesStatus",
+    "outOfBedSegments[].endTime",
+    "outOfBedSegments[].endUtcOffset",
+    "outOfBedSegments[].startTime",
+    "outOfBedSegments[].startUtcOffset",
+    "shortAwakenings[].createTime",
+    "shortAwakenings[].endTime",
+    "shortAwakenings[].endUtcOffset",
+    "shortAwakenings[].startTime",
+    "shortAwakenings[].startUtcOffset",
+    "shortAwakenings[].type",
+    "shortAwakenings[].updateTime",
+    "stages[].createTime",
+    "stages[].endTime",
+    "stages[].endUtcOffset",
+    "stages[].startTime",
+    "stages[].startUtcOffset",
+    "stages[].type",
+    "stages[].updateTime",
+    "summary.minutesAfterWakeUp",
+    "summary.minutesAsleep",
+    "summary.minutesAwake",
+    "summary.minutesInSleepPeriod",
+    "summary.minutesToFallAsleep",
+    "summary.stagesSummary[].count",
+    "summary.stagesSummary[].minutes",
+    "summary.stagesSummary[].type",
+    "type",
+    "updateTime"
+   ],
+   "rollup": []
+  },
+  "electrocardiogram": {
+   "record": [
+    "beatsPerMinuteAvg",
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset",
+    "leadNumber",
+    "medicalDeviceInfo.algorithmVersion",
+    "medicalDeviceInfo.deviceModel",
+    "medicalDeviceInfo.featureVersion",
+    "medicalDeviceInfo.firmwareVersion",
+    "medicalDeviceInfo.serviceVersion",
+    "millivoltsScalingFactor",
+    "resultClassification",
+    "samplingFrequencyHertz",
+    "waveformSamples[]"
+   ],
+   "rollup": []
+  },
+  "irregular-rhythm-notification": {
+   "record": [
+    "alertWindows[].civilEndTime",
+    "alertWindows[].civilStartTime",
+    "alertWindows[].endTime",
+    "alertWindows[].endUtcOffset",
+    "alertWindows[].heartBeats[].beatsPerMinute",
+    "alertWindows[].heartBeats[].civilTime",
+    "alertWindows[].heartBeats[].physicalTime",
+    "alertWindows[].heartBeats[].utcOffset",
+    "alertWindows[].positive",
+    "alertWindows[].startTime",
+    "alertWindows[].startUtcOffset",
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset",
+    "medicalDeviceInfo.algorithmVersion",
+    "medicalDeviceInfo.deviceModel",
+    "medicalDeviceInfo.featureVersion",
+    "medicalDeviceInfo.firmwareVersion",
+    "medicalDeviceInfo.serviceVersion"
+   ],
+   "rollup": []
+  },
+  "nutrition-log": {
+   "record": [
+    "energy.kcal",
+    "energy.userProvidedUnit",
+    "energyFromFat.kcal",
+    "energyFromFat.userProvidedUnit",
+    "food",
+    "foodDisplayName",
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset",
+    "mealType",
+    "nutrients[].nutrient",
+    "nutrients[].quantity.grams",
+    "nutrients[].quantity.userProvidedUnit",
+    "serving.amount",
+    "serving.foodMeasurementUnit",
+    "serving.foodMeasurementUnitDisplayName",
+    "totalCarbohydrate.grams",
+    "totalCarbohydrate.userProvidedUnit",
+    "totalFat.grams",
+    "totalFat.userProvidedUnit"
+   ],
+   "rollup": [
+    "energy.kcalSum",
+    "energy.userProvidedUnitLast",
+    "energyFromFat.kcalSum",
+    "energyFromFat.userProvidedUnitLast",
+    "nutrients[].nutrient",
+    "nutrients[].quantity.gramsSum",
+    "nutrients[].quantity.userProvidedUnitLast",
+    "totalCarbohydrate.gramsSum",
+    "totalCarbohydrate.userProvidedUnitLast",
+    "totalFat.gramsSum",
+    "totalFat.userProvidedUnitLast"
+   ]
+  },
+  "hydration-log": {
+   "record": [
+    "amountConsumed.milliliters",
+    "amountConsumed.userProvidedUnit",
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset"
+   ],
+   "rollup": [
+    "amountConsumed.millilitersSum",
+    "amountConsumed.userProvidedUnitLast"
+   ]
+  },
+  "food": {
+   "record": [
+    "accessLevel",
+    "brand",
+    "defaultServing.amount",
+    "defaultServing.foodMeasurementUnit",
+    "defaultServing.foodMeasurementUnitDisplayName",
+    "defaultServing.foodMeasurementUnitDisplayNamePlural",
+    "defaultServing.multiplier",
+    "description",
+    "displayName",
+    "energyAvg.kcal",
+    "energyAvg.userProvidedUnit",
+    "energyFromFat.kcal",
+    "energyFromFat.userProvidedUnit",
+    "energyMax.kcal",
+    "energyMax.userProvidedUnit",
+    "energyMin.kcal",
+    "energyMin.userProvidedUnit",
+    "languageCode",
+    "mealType",
+    "nutrients[].nutrient",
+    "nutrients[].quantity.grams",
+    "nutrients[].quantity.userProvidedUnit",
+    "servings[].amount",
+    "servings[].foodMeasurementUnit",
+    "servings[].foodMeasurementUnitDisplayName",
+    "servings[].foodMeasurementUnitDisplayNamePlural",
+    "servings[].multiplier",
+    "totalCarbohydrate.grams",
+    "totalCarbohydrate.userProvidedUnit",
+    "totalFat.grams",
+    "totalFat.userProvidedUnit"
+   ],
+   "rollup": []
+  },
+  "food-measurement-unit": {
+   "record": [
+    "displayName",
+    "pluralDisplayName"
+   ],
+   "rollup": []
+  },
+  "menstrual-period": {
+   "record": [],
+   "rollup": []
+  },
+  "ovulation-test": {
+   "record": [],
+   "rollup": []
+  },
+  "symptoms": {
+   "record": [],
+   "rollup": []
+  },
+  "moods": {
+   "record": [],
+   "rollup": []
+  },
+  "running-vertical-oscillation": {
+   "record": [
+    "millimeters",
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset"
+   ],
+   "rollup": [
+    "millimetersAvg"
+   ]
+  },
+  "speed": {
+   "record": [
+    "millimetersPerSecond",
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset"
+   ],
+   "rollup": [
+    "millimetersPerSecondAvg"
+   ]
+  },
+  "step-cadence": {
+   "record": [
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset",
+    "stepsPerMinute"
+   ],
+   "rollup": [
+    "stepsPerMinuteAvg"
+   ]
+  },
+  "stride-length": {
+   "record": [
+    "millimeters",
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset"
+   ],
+   "rollup": [
+    "millimetersAvg"
+   ]
+  },
+  "heart-rate-notification": {
+   "record": [
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset",
+    "notificationType",
+    "thresholdBeatsPerMinute",
+    "triggerValueBeatsPerMinute"
+   ],
+   "rollup": []
+  },
+  "skin-temperature-sensors": {
+   "record": [
+    "sampleTime.civilTime",
+    "sampleTime.physicalTime",
+    "sampleTime.utcOffset",
+    "sensorData[].metadata.measurementLocation",
+    "sensorData[].metadata.measurementState",
+    "sensorData[].metadata.sensorType",
+    "sensorData[].temperatureCelsius"
+   ],
+   "rollup": []
+  },
+  "mindfulness-session": {
+   "record": [
+    "heartRateSummary.averageBeatsPerMinute",
+    "heartRateSummary.endBeatsPerMinute",
+    "heartRateSummary.startBeatsPerMinute",
+    "interval.civilEndTime",
+    "interval.civilStartTime",
+    "interval.endTime",
+    "interval.endUtcOffset",
+    "interval.startTime",
+    "interval.startUtcOffset",
+    "pauseIntervals[].endTime",
+    "pauseIntervals[].startTime"
+   ],
+   "rollup": [
+    "sessionCount"
+   ]
+  }
+ },
+ "others": {
+  "DataSource": [
+   "application.googleWebClientId",
+   "application.packageName",
+   "application.webClientId",
+   "device.displayName",
+   "device.formFactor",
+   "device.manufacturer",
+   "platform",
+   "recordingMethod"
+  ],
+  "Profile": [
+   "age",
+   "autoRunningStrideLengthMm",
+   "autoWalkingStrideLengthMm",
+   "membershipStartDate",
+   "name",
+   "userConfiguredRunningStrideLengthMm",
+   "userConfiguredWalkingStrideLengthMm"
+  ],
+  "Settings": [
+   "autoStrideEnabled",
+   "distanceUnit",
+   "foodLanguageCode",
+   "glucoseUnit",
+   "heightUnit",
+   "languageLocale",
+   "name",
+   "strideLengthRunningType",
+   "strideLengthWalkingType",
+   "swimUnit",
+   "temperatureUnit",
+   "timeZone",
+   "utcOffset",
+   "waterUnit",
+   "weightUnit"
+  ],
+  "IrnProfile": [
+   "enrollmentStatus",
+   "name",
+   "onboardingStatus",
+   "updateTime"
+  ],
+  "PairedDevice": [
+   "batteryLevel",
+   "batteryStatus",
+   "deviceType",
+   "deviceVersion",
+   "features[]",
+   "lastSyncTime",
+   "macAddress",
+   "name"
+  ]
+ }
+}

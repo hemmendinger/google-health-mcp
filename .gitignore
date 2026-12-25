@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+
+# Never commit: raw health data and credentials
+captures/
+token.bin
+token.cred
+token.json
+client_secret*.json
+config.toml

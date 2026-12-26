@@ -163,7 +163,9 @@ class HealthTools:
         minutes_asleep, minutes_awake, minutes_in_sleep_period, stage_min (minutes per stage), main_sleep, nap
         and an id for get_record_details. efficiency_pct is calculated by this server as asleep time divided
         by the sleep period. Unless processed is true and stages_status is SUCCEEDED, the figures and stages
-        are missing or not final. Google Health has a sleep score, but does not give it to other apps.
+        are missing or not final. What the Google Health app calls restlessness (December 2026) is
+        short_awakenings, which come with include_details. The app's sleep score is not available to other
+        apps.
 
         There is no limit on the range. About 80 nights fit into one result, or about 8 with details.
         """
@@ -251,7 +253,10 @@ class HealthTools:
     ) -> str:
         """The total or the average of one data type per day, for at most 90 days per call.
 
-        Use it for measures that get_daily_summary does not have. Days without data have null values.
+        Use it for measures that get_daily_summary does not have. Days without data have null values. For
+        heart-rate, min_bpm and max_bpm are single measurements. The range that the Google Health app shows
+        (December 2026) is narrower: from the lowest to the highest avg_bpm of get_intraday with windows of 5
+        minutes.
         """
         with self._call() as call:
             return daily.get_daily_rollup(call, data_type, start_date, end_date)

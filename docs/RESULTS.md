@@ -5,8 +5,8 @@ twelve tools, and `scripts/probe.py` ended without differences after the correct
 what Google's documents leave out or say differently. It is written without ids, host names and measured values, and
 later steps of the [plan](PLAN.md#what-is-left) add to it.
 
-Claude Code on the PC connects to the server. Not tried yet: a conversation that uses it, the comparison with the
-numbers in the Google Health app, and the Linux machine.
+Claude Code on the PC connects to the server, and the server's figures agree with those [in the
+app](#compared-with-the-app). Not tried yet: a conversation that uses it, and the Linux machine.
 
 ## Sign-in
 
@@ -55,6 +55,28 @@ floors and active energy.
 The nightly values (resting heart rate, heart rate variability, breathing, oxygen) were on the day of waking up, as
 `get_sleep` counts it. That was one account in one time zone: for oxygen it can be different [east of
 UTC](PLAN.md#risks).
+
+## Compared with the app
+
+One night and one day were compared with the Google Health app for iOS in December 2026. The app can change at any
+time without a change of the API, so this is a snapshot. These were equal:
+
+- for the night, the begin and the end, the time in bed, the minutes asleep, awake and in each stage, and the
+  efficiency, which this server calculates itself;
+- for the day, the steps, the limits of the heart rate zones and the minutes in each zone. The resting heart rate
+  equals a mark without a name on the app's heart rate chart.
+
+Two figures need an explanation, which the descriptions of the tools give:
+
+- **Restlessness** in the app is `short_awakenings` in `get_sleep` with `include_details`: as many of them, at the
+  same times, with the same sum of minutes. Google's [help page on the sleep
+  score](https://support.google.com/googlehealth/answer/14236513) explains the word in the same way.
+- **The heart rate range of a day** in the app goes from the lowest to the highest average over 5 minutes. `min_bpm`
+  and `max_bpm` of `get_daily_rollup` are single measurements, so their range is wider. `get_intraday` with windows
+  of 5 minutes has the averages. Google's help page on heart rate does not say this; it was found by comparing six
+  points of the app's chart.
+
+The app's sleep score is not part of the API.
 
 ## Ids and errors
 

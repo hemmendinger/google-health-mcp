@@ -18,11 +18,12 @@ API does differently from its documentation in [RESULTS.md](RESULTS.md), and wha
 Written and tested: the server with its twelve tools, the `auth` command, encrypted storage of the sign-in on
 Windows and Linux, the installer and the key script for the Linux machine, the smoke check and the probe.
 
-The server is signed in on the development PC and reads the owner's real data; the tables were corrected to match.
-Claude Code connects to it there. **It has not run on the Linux machine, and no conversation has used it yet.** The
-tests use a stand-in for Google that follows its documentation (API versions v4 and v4beta, both of revision
-20261217, and the developer guides) and what the real API showed, and stand-ins for systemd's encryption and for
-what the installer downloads. What remains is under [What is left](#what-is-left).
+The server is signed in on the development PC and reads the owner's real data; the tables were corrected to match,
+and a night and a day agree with the Google Health app. Claude Code connects to it there. **It has not run on the
+Linux machine, and no conversation has used it yet.** The tests use a stand-in for Google that follows its
+documentation (API versions v4 and v4beta, both of revision 20261217, and the developer guides) and what the real
+API showed, and stand-ins for systemd's encryption and for what the installer downloads. What remains is under [What
+is left](#what-is-left).
 
 ## Decisions
 
@@ -118,8 +119,8 @@ writes, no webhooks and no background work.
 Write what each step shows into `docs/RESULTS.md`, without user ids, host names or measured values.
 
 1. **Sign in on the PC** (README, steps 1 and 2). *Done on 2026-12-25.*
-2. **Probe** (README, step 3) and correct the tables. *Done on 2026-12-25, except for one thing:* last night's sleep
-   and the steps and resting heart rate of two days have to be compared with the Google Health app.
+2. **Probe** (README, step 3), correct the tables, and compare a night and a day with the Google Health app. *Done
+   on 2026-12-25.*
 3. **The Linux machine** (README, step 4). *Done when* the smoke check passes over SSH and
    - `auth_status` says that the sign-in is stored by systemd;
    - with the app key, `ssh health-mcp id` only starts the server, `ssh -tt health-mcp` gives no terminal, and `scp`
@@ -132,6 +133,12 @@ Write what each step shows into `docs/RESULTS.md`, without user ids, host names 
    tools appear within 10 seconds, "How did I sleep last night?" gives the right night, and the steps in the README
    bring the tools back after the PC slept and after the machine restarted. If Claude Desktop cannot reach the
    agent, the app key needs a file without a passphrase, which is weaker.
+5. **What the app calls things.** A table that puts the names and figures of the Google Health app next to the
+   fields of this server. [RESULTS.md](RESULTS.md#compared-with-the-app) has the beginning. Google's [feature
+   map](https://support.google.com/product-documentation/answer/17081467) lists what the app shows, and its help
+   pages define some of the terms. Every row says when it was checked and with which version of the app, because the
+   app can change at any time and nothing reports that. *Done when* each figure in the feature map has its field, or
+   a note that the API does not have it.
 
 ## What is still open
 

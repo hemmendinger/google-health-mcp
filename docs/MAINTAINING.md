@@ -96,6 +96,13 @@ does no harm: the server ignores it until somebody adds it. To accept a change:
 4. Run the tests. They name every field that `shapes.py` does not mention.
 5. Probe the types that changed: `uv run python scripts/probe.py --type TYPE`.
 
+## When Google changes the app
+
+Nothing reports that. The descriptions of `get_sleep` and `get_daily_rollup` and
+[RESULTS.md](RESULTS.md#compared-with-the-app) say what the Google Health app shows, with the month in which it was
+seen. When the app and this server show different figures, compare them again and correct these places; `git grep
+"Google Health app"` finds them.
+
 ## Adding a tool
 
 Prefer a data type or a column in an existing tool: AI models choose better among few tools. For a new one, write

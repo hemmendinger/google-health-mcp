@@ -107,5 +107,5 @@ What Google did there is in [RESULTS.md](RESULTS.md). These are the choices that
   again, which can take a second or two for records by the second.
 - **A45.** Uploaded records (`raw`) of steps, heart rate and other kinds without ids can be read for one day at a
   time, because Google leaves some out of longer ranges.
-- **A46.** `verified` in `catalog.py` shows which kinds of data the owner has. Remove the marks before making the
-  repository public if that says too much.
+- **A46.** `verified` in `catalog.py` shows for which kinds of data the owner's account had records. The owner
+  agreed to publish the marks.
